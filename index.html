@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#42aeff" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="今年耶誕城多打了一顆蛋。聖誕老人拜託你，手下留蛋！" />
+    <title>噎蛋城</title>
+    <link rel="canonical" href="https://davidyen1124.github.io/santa-egg-city/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="噎蛋城" />
+    <meta property="og:title" content="噎蛋城" />
+    <meta property="og:url" content="https://davidyen1124.github.io/santa-egg-city/" />
+    <meta property="og:description" content="今年耶誕城多打了一顆蛋。聖誕老人拜託你，手下留蛋！" />
+    <meta property="og:image" content="https://davidyen1124.github.io/santa-egg-city/santa-egg-city.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="噎蛋城裡，聖誕老人嘴裡卡著一顆蛋，兩顆蛋在雪地裡拔腿狂奔。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="噎蛋城" />
+    <meta name="twitter:description" content="今年耶誕城多打了一顆蛋。聖誕老人拜託你，手下留蛋！" />
+    <meta name="twitter:image" content="https://davidyen1124.github.io/santa-egg-city/santa-egg-city.jpg" />
+    <meta name="twitter:image:alt" content="噎蛋城裡，聖誕老人嘴裡卡著一顆蛋，兩顆蛋在雪地裡拔腿狂奔。" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="stylesheet" href="./src/site.css" />
+  </head>
+  <body>
+    <main>
+      <div id="plaza"></div>
+      <h1><img src="./art/logo.webp" alt="噎蛋城" draggable="false" /></h1>
+      <canvas id="stage" aria-label="點一下，丟一顆蛋給聖誕老人"></canvas>
+      <output id="score" aria-label="累計蛋數"
+        ><img src="./art/fried.webp" alt="" />× <span>0</span></output
+      >
+      <div class="tools">
+        <button id="sound" aria-label="音效" aria-pressed="true">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="currentColor" d="M4 13h6l8-7q4-3 4 2v24q0 5-4 2l-8-7H4q-3 0-3-3v-8q0-3 3-3" />
+            <path class="on" d="M27 13q6 7 0 14M32 7q11 13 0 26" />
+            <path class="off" d="M28 15l9 10m0-10-9 10" />
+          </svg>
+        </button>
+        <button id="help" aria-label="怎麼玩" aria-haspopup="dialog">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M11 11C12 3 29 2 29 12c0 7-9 6-9 12" stroke-width="7" />
+            <circle fill="currentColor" stroke="none" cx="20" cy="33" r="4" />
+          </svg>
+        </button>
+      </div>
+      <div id="joke" aria-live="polite" hidden></div>
+      <button id="throw"><img src="./art/throw.webp" alt="" />再塞一顆！</button>
+      <dialog aria-labelledby="heading">
+        <form method="dialog">
+          <button class="close" aria-label="關閉">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 10l20 20m0-20L10 30" /></svg>
+          </button>
+          <img src="./art/fried.webp" alt="" />
+          <h2 id="heading">誰把「誕」打成「蛋」？</h2>
+          <p>點畫面或按空白鍵丟蛋。<br />按住不放，看看誰先受不了。</p>
+          <button class="again" value="resume">再塞一顆！</button>
+          <button class="reset" value="reset">全部歸蛋</button>
+        </form>
+      </dialog>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
