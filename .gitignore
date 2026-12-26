@@ -1,4 +1,10 @@
-dist/
 node_modules/
+dist/
+.env*
+.qa/
+.local/
+**/__pycache__/
+tools/.sounds/
+art/fonts/*.ttf
+tools/sims.env
 .DS_Store
-dist-pages/

@@ -1,5 +1,0 @@
-# 噎蛋城
-
-One full screen at 1672 × 941. The sunlit snow plaza is a full-bleed plate with a clear azure sky. A separate portrait composition keeps the landmark and the tree on phones. Glossy red and yellow brand at top centre, 47% of desktop width. Santa takes up three fifths of the height, his hat just touching the title. A pair of smaller running eggs flank him. The foreground is live Three.js geometry so the egg can travel through space, pupils can track movement and the characters can jump, spin and react to repeated throws.
-
-The opening copy is 噎蛋城, × 0 and 再塞一顆！. Top corners have a small fried egg counter, speaker and question mark. Ivory #fff4cf pill and circle faces, thick brown #50220f outlines with a raised lower edge. A larger tactile yellow #ffe000 action with orange edge and white highlights sits at bottom centre. Heavy rounded Huninn with tight tracking. Press sinks the face, throw recoils, the count pops on impact. Keep the reaction captions transient. On tall screens the controls get a row above the title, with the two bystanders running in front and lower than Santa.

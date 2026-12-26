@@ -1,0 +1,66 @@
+{
+ "desk": {
+  "file": "desk.m4a",
+  "dur": 32.887,
+  "loop": [
+   0.08,
+   32.80748
+  ]
+ },
+ "roof": {
+  "file": "roof.m4a",
+  "dur": 30.54,
+  "loop": [
+   0.08,
+   30.45985
+  ]
+ },
+ "planet": {
+  "file": "planet.m4a",
+  "dur": 26.462,
+  "loop": [
+   0.08,
+   26.38169
+  ]
+ },
+ "finale": {
+  "file": "finale.m4a",
+  "dur": 24.16,
+  "loop": [
+   0.08,
+   24.08
+  ]
+ },
+ "freeze": {
+  "file": "freeze.m4a",
+  "dur": 31.127,
+  "loop": [
+   0.08,
+   31.04698
+  ]
+ },
+ "house": {
+  "file": "house.m4a",
+  "dur": 34.15,
+  "loop": [
+   0.08,
+   34.06956
+  ]
+ },
+ "tree": {
+  "file": "tree.m4a",
+  "dur": 33.026,
+  "loop": [
+   0.08,
+   32.94583
+  ]
+ },
+ "mouth": {
+  "file": "mouth.m4a",
+  "dur": 38.56,
+  "loop": [
+   0.08,
+   38.48
+  ]
+ }
+}

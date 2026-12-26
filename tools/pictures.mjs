@@ -1,0 +1,30 @@
+// Pictures the game draws of itself.   node tools/pictures.mjs heads | icon | og      (needs `npm run dev` on 5370 and Playwright's headless Chromium)
+import { chromium } from 'playwright-core'; import sharp from 'sharp'; import { existsSync, readdirSync, writeFileSync } from 'node:fs'; import { homedir } from 'node:os'
+const CACHE = homedir() + '/Library/Caches/ms-playwright/', shell = existsSync(CACHE) ? readdirSync(CACHE).filter((d) => d.startsWith('chromium_headless_shell-')).sort().map((d) => `${CACHE}${d}/chrome-headless-shell-mac-arm64/chrome-headless-shell`).filter(existsSync).pop() : undefined
+const what = process.argv[2] ?? 'heads', b = await chromium.launch({ executablePath: shell, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] })
+async function shoot(q, w, h) { const p = await b.newPage({ viewport: { width: 400, height: 300 } }); p.on('pageerror', (e) => { console.log(e.message); process.exit(1) }); await p.goto('http://127.0.0.1:5370/tools/pictures.html?' + q); await p.waitForFunction(() => document.title === 'ready', null, { timeout: 25000 }); const d = await p.evaluate(() => document.getElementById('c').toDataURL('image/png')); await p.close(); return sharp(Buffer.from(d.split(',')[1], 'base64')) }
+const svg = (w, h, s) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${s}</svg>`)
+if (what === 'heads') { // the order is HEADS in src/ui.ts; every head stands in a coloured dish and pokes out over the top
+  const C = 240, who = ['editor:calm:1.62:1.62:-8', 'ime:happy:0.72:1.86:-6', 'santa:happy:1.72:1.86:-8', 'hamster:proud:1.92:1.8:-6', 'deer:happy:2.84:2.35:22', 'grandma:angry:1.72:1.5:-6', 'penguin:proud:1.12:1.22:-8', 'snowman:happy:1.56:1.5:-6', 'hen:flat:1.2:1.12:-10', 'tree:sad:4.05:4.3:-4', 'chick:happy:0.36:0.74:-10'], dish = ['#5f86d8', '#ffd45a', '#4fb488', '#7a6ad0', '#f2a64a', '#5fc0c8', '#ffb0c0', '#4a5cb8', '#ffe08a', '#f0663a', '#8ad0f0']
+  const im = await (await shoot(`px=${C}&who=${who.join(',')}`)).toBuffer(), R = 96, cy = C - R - 8, all = (f) => who.map((_, i) => f(i * C + C / 2, i)).join('')
+  const mask = svg(C * who.length, C, all((x) => `<path d="M${x - 118} 0H${x + 118}V${cy}H${x + R - 5}A${R - 5} ${R - 5} 0 0 1 ${x - R + 5} ${cy}H${x - 118}Z" fill="#fff"/>`)), cut = await sharp(im).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer()
+  await sharp(svg(C * who.length, C, all((x, i) => `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff6e2"/><circle cx="${x}" cy="${cy}" r="${R - 9}" fill="${dish[i]}"/>`))).composite([{ input: cut }]).webp({ quality: 88, alphaQuality: 92 }).toFile('public/heads.webp')
+}
+if (what === 'icon') {
+  const px = 512, egg = await (await shoot(`px=${px}&mood=house&who=${process.argv[3] ?? 'santa:choke:1.74:1.5:-6:0.03:.64'}`)).png().toBuffer(), face = (r) => svg(px, px, `<rect width="${px}" height="${px}" rx="${r}" fill="#2f9a78"/>`)
+  const small = await sharp(face(112)).composite([{ input: egg }]).png().toBuffer(), full = await sharp(face(0)).composite([{ input: egg }]).png().toBuffer()
+  await sharp(small).resize(192).png({ compressionLevel: 9 }).toFile('public/favicon.png'); await sharp(full).resize(180).png({ compressionLevel: 9 }).toFile('public/icon-180.png'); await sharp(small).toFile('.qa/icon.png')
+  const pics = await Promise.all([16, 32, 48].map((s) => sharp(small).resize(s).sharpen({ sigma: 0.6 }).png().toBuffer())), head = Buffer.alloc(6 + 16 * pics.length); head.writeUInt16LE(1, 2); head.writeUInt16LE(pics.length, 4); let at = head.length; pics.forEach((p, i) => { const o = 6 + i * 16, s = [16, 32, 48][i]; head[o] = head[o + 1] = s; head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(p.length, o + 8); head.writeUInt32LE(at, o + 12); at += p.length }); writeFileSync('public/favicon.ico', Buffer.concat([head, ...pics]))
+}
+if (what === 'og') { // the last scene, stopped a minute too early: everybody is there, and Santa has not swallowed
+  const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('http://127.0.0.1:5370/#7'); await p.waitForFunction(() => document.body.dataset.mode === 'play', null, { timeout: 30000 }); await p.waitForTimeout(12600)
+  await p.evaluate(`(async () => { const { X, PLACES, v3 } = await import(performance.getEntriesByType('resource').find((r) => r.name.includes('src/stage.ts')).name)
+const p = PLACES[7], by = (n) => p.actors.find((a) => a.who === n), W = [['噎', '#e8392f'], ['蛋', '#ffc53a'], ['快', '#3fae62'], ['樂', '#fff3dc']]
+const L = []; p.group.traverse((o) => { if (o.become) L.push(o) }); L.forEach((l, i) => { l.become(...W[i]); l.scale.setScalar(2.35); l.position.set((i - 1.5) * 2.36, 2.62, -2.6) }); document.querySelector('#top').style.visibility = document.querySelector('#cap').style.visibility = 'hidden'
+const s = by('santa'), F = { hamster: 'scream', deer: 'shock', grandma: 'scream', penguin: 'shock', hen: 'flat' }; s.mood('choke'); s.hands = [v3(0.5, 1.0, 0.8), v3(-0.5, 1.0, 0.8)]; for (const n in F) by(n).mood(F[n]); X.carpet.ed.mood('scream'); X.carpet.ime.mood('smug'); for (const a of p.actors) if (a !== s) a.look = null; X.fx.snow = 0
+s.position.set(0, 0.42, 0.55); s.rotation.y = 0; s.scale.setScalar(1.18); const h = by('hen'); h.position.set(-4.5, 0, -1.2); h.scale.setScalar(1.15); h.rotation.y = 0.4; by('deer').position.set(-6.1, 0, -1.9); by('penguin').position.set(-4.9, 0, 0.9)
+const go = () => { s.mood('choke'); s.temp = null; for (const n in F) { by(n).mood(F[n]); by(n).temp = null } X.carpet.ed.mood('scream'); X.carpet.ed.temp = null; X.egg.visible = true; X.egg.scale.setScalar(0.66); X.egg.position.copy(s.mouthAt()); X.egg.rotation.set(0, 0.3, 0); X.egg.body.rotation.set(0, 0, 0); requestAnimationFrame(go) }; go()
+X.eye.shot({ at: p.w(0, 0.35, -0.6), box: [12.0, 4.7, 3], pitch: 0.2, v: 0.5 }); X.eye.pad = { top: 0, bottom: 0 }; X.eye.cut()
+})()`); await p.waitForTimeout(700); await sharp(await p.screenshot()).jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile('public/og.jpg')
+}
+await b.close(); console.log(what, 'ok')

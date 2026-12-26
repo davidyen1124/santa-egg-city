@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><base href="/"><style>html,body{margin:0;background:transparent}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+// Dev only: portraits of the cast on nothing, for the caption heads and the icon. ?who=editor:calm:y:size:turn[:shift[:size of the egg in the mouth]],…&px=240&cols=11
+import * as T from 'three'
+import { loadClay } from '/src/clay.ts'
+import { loadModels } from '/src/models.ts'
+import { Actor } from '/src/actor.ts'
+import { Egg } from '/src/stage.ts'
+import { Studio } from '/src/light.ts'
+const q = new URLSearchParams(location.search), px = +(q.get('px') || 240), L = q.get('who').split(',').map((w) => w.split(':')), cols = +(q.get('cols') || L.length), rows = Math.ceil(L.length / cols)
+const gl = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true }); gl.setPixelRatio(1); gl.setSize(px * cols, px * rows); gl.setClearColor(0, 0); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.toneMapping = T.NeutralToneMapping; gl.setScissorTest(true)
+await Promise.all([loadClay(gl), loadModels()]); if (!q.get('sky')) window.nosky = 1
+const s = new T.Scene(), st = new Studio(s, gl); st.cut(q.get('mood') || 'roof'); st.sky.visible = !!q.get('sky'); st.aim(new T.Vector3(0, 1, 0), 3); const cam = new T.PerspectiveCamera(22, 1, 0.1, 100)
+for (const [i, [who, face, y, size, turn, dx, stuck]] of L.entries()) {
+  const a = who === 'egg' ? new Egg() : new Actor(who); a.position.set(0, 0, 0); a.rotation.y = +(turn || 0) * Math.PI / 180; if (a.mood) { a.mood(face); s.add(a); for (let k = 0; k < 50; k++) a.update(1 / 30) } else s.add(a)
+  a.updateMatrixWorld(true); const eg = stuck && new Egg(); if (eg) { eg.scale.setScalar(+stuck); eg.position.copy(a.mouthAt()); eg.position.z -= 0.02; s.add(eg) } const d = +size / 2 / Math.tan(11 * Math.PI / 180); cam.position.set(+(dx || 0), +y + d * 0.08, d); cam.lookAt(+(dx || 0), +y, 0); st.aim(new T.Vector3(0, +y, 0), +size)
+  const x = (i % cols) * px, r = (rows - 1 - Math.floor(i / cols)) * px; gl.setViewport(x, r, px, px); gl.setScissor(x, r, px, px); gl.render(s, cam); s.remove(a); if (eg) s.remove(eg); console.log(who, 'H', a.H)
+}
+document.title = 'ready'
+</script>

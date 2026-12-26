@@ -1,58 +1,71 @@
-# 噎蛋城 · Santa Egg City
+# 噎蛋快樂 · Merry Chokemas
 
-**[▶ Throw an egg: davidyen1124.github.io/santa-egg-city](https://davidyen1124.github.io/santa-egg-city/)** (sound on,
-mouth closed)
+**[▶ Press send: davidyen1124.github.io/santa-egg-city](https://davidyen1124.github.io/santa-egg-city/)** (sound on, do not eat while playing)
 
-![Santa has a whole egg in his mouth and a fried one on his cheek. The caption reads: do I look like a breakfast shop?](docs/readme/cover.jpg)
+![Santa sits on a giant clay keyboard with an egg stuck in his mouth. A sofa-sized hamster and a grandmother in a bathtub are screaming, a reindeer, a hen and a penguin look on. The input method is smiling.](docs/readme/cover.jpg)
 
-Every winter, 板橋 in New Taipei turns into 耶誕城, Christmas City. There are lights, a giant tree and a great many
-people taking the same photo.
+In Taiwan, Christmas is 耶誕 (*yē dàn*). Type it too fast and the input method hands you 噎蛋 (*yē dàn*):
+**to choke on an egg**.
 
-Then somebody typed it wrong. 耶誕城 is Christmas City. 噎蛋城, which sounds exactly the same, is Choking On An Egg City.
-The town went with it. Santa was not consulted.
+I keep wishing people a merry choking-on-an-egg. The input method has never once asked if I meant it.
 
-There is one button. It says 再塞一顆！ (Stuff in one more!). You know what to do. So does he.
+So this is a plasticine Christmas film you play with your fingers. It is 23:59 on Christmas Eve, the wrong word has just been
+sent, and tonight whatever the input method writes comes true. An egg goes down Santa's throat. Every call for help is mistyped too.
 
-## What to expect
+## The autocorrect report
 
-| Eggs | What happens | The announcement |
+| He typed | He got | What turned up |
 | --- | --- | --- |
-| 1 | It goes in. | 「噎！」 (Hrk!) |
-| 5 | He sneezes. You're standing in front of him. | 「哈⋯⋯噎啾！」 (Ah… CHOKE-choo!) |
-| 10 | The weather changes. | 「板橋局部有蛋！」 (Scattered eggs over Banqiao!) |
-| 15 | Sunglasses. | 「蛋黃舞廳開張！」 (The Yolk Disco is now open!) |
-| 20 | Santa leaves the ground, without the reindeer. | 「聖誕老公公升空了！」 (We have lift-off!) |
-| 25 | He asks nicely. | 「還我安靜的平安夜！」 (Give me back my silent night!) |
-| 26 | It starts again. | See above. |
+| 耶誕, Christmas | 噎蛋, choking on an egg | The egg. |
+| 哈姆立克, the Heimlich manoeuvre | 哈姆立刻, "hamster, immediately" | A hamster. Immediately. |
+| 麋鹿, reindeer | 迷路, lost | A reindeer with road signs for antlers. Thirty years on this route. Wrong planet. |
+| 煙囪, chimney | 醃蔥, pickled scallion | A scallion the size of a bus, in the chimney. Grandma was in the bath. |
+| 平安夜, Silent Night | 平安噎, silent choke | A choir of snowmen passing one egg from throat to throat. In tune. |
+| 聖誕樹, Christmas tree | 剩蛋樹, leftover-egg tree | 288 eggs, then a sneeze. |
+| 耶誕, again, very carefully | 液氮, liquid nitrogen | The end. |
 
-In between, there are complaints. 「我許願的是雪！」 (I wished for *snow*!) 「我連殼都還沒剝！」 (I haven't even peeled it!)
-「這裡是板橋，不是鐵板！」 (This is Banqiao, not a hotplate!)
-
-| Bless you | The Yolk Disco | Lift-off |
+| Hamster, immediately | Lost | Leftover-egg tree |
 | --- | --- | --- |
-| ![A fried egg the size of Santa's head arrives at speed](docs/readme/sneeze.jpg) | ![Santa in sunglasses, dancing, still choking](docs/readme/disco.jpg) | ![Santa leaves the square upside down](docs/readme/lift-off.jpg) |
+| ![A giant hamster in a rescue vest squeezes Santa from behind](docs/readme/hamster.jpg) | ![The reindeer gallops round a tiny planet with a hen on its back and signposts on its head](docs/readme/lost.jpg) | ![A huge Christmas tree with a face shakes off hundreds of tea eggs, fried eggs and century eggs](docs/readme/eggs.jpg) |
+
+| Pull | Say ah | 噎～ |
+| --- | --- | --- |
+| ![The scallion pops out of the chimney, and the grandmother takes off in her bathtub](docs/readme/pull.jpg) | ![The view from inside your own mouth: an egg in front, and everybody looking in between the teeth](docs/readme/mouth.jpg) | ![Six snowmen and a penguin conductor under a big moon](docs/readme/choir.jpg) |
 
 ## House rules
 
-- Tap anywhere, press the button, or use the space bar. Hold it down to see who gives up first.
-- **You can aim.** Throw left or right and you'll hit the two locals running for their lives. They're eggs. You're
-  throwing eggs at eggs. Take a moment with that.
-- 「全部歸蛋」 under the **?** puts the score back to zero, which in Taiwan is also called an egg.
-- If your device is set to reduce motion, everyone calms down. Santa still has the egg.
+- **Touch the thing itself.** A clay hand shows you what to do: slap, squeeze, steer, pull, shake, flick. You can't lose. You can only be less helpful.
+- **The input method is never sorry.** She has a customer-service voice and lives in the cloud. Pulling the plug has been tried.
+- **The hen didn't lay any of them.** She has said so in every scene. It is her day off.
+- **At some point it is your throat.** Everybody will have an opinion about your teeth.
+- 錯字本, the book of typos at the top right, jumps to any scene. Nothing is locked. It is a book of mistakes, not of achievements.
+- Phone or laptop, upright or sideways. Traditional Chinese, and every line is spoken out loud in Taiwanese Mandarin.
 
-## Run it
+## What it's made of
+
+- **Plasticine, but maths.** Everybody is sculpted from distance fields in [`tools/`](tools/) and shaded with thumbprints, tool marks and a bit of wax. Characters move
+  twelve times a second, like real stop motion. Eggs move sixty times a second, because eggs don't wait.
+- **One shot, no cuts.** The whole film is one world. Between scenes the camera flies with the egg, and the keyboard comes screaming after it.
+- **288 eggs with their own physics**: tea, soy, century, salted, fried and one that isn't sure.
+- **A choir that sings one word.** Three voices, one syllable, Silent Night (1818, out of copyright, now also out of breath).
+- three.js, TypeScript and Vite. No framework, no engine, no spell-checker.
+
+## Choke at home
 
 ```sh
 npm ci
-npm run dev
-npm run build         # one HTML file, everything inside
-npm run build:pages   # the website
+npm run dev       # http://127.0.0.1:5370
+npm run check     # every line has a voice, every character has a glyph, every egg is accounted for
+npm run build
+npm run preview   # http://127.0.0.1:5371
 ```
 
-`dist/index.html` is the entire game in a single file. It works offline, so you can keep feeding Santa on a plane.
+Pushing `main` publishes it to GitHub Pages, but only if the check passes. Unlike the greeting.
 
-Pushing `main` publishes it: GitHub Actions builds the site and puts it on GitHub Pages.
+More: [how it's built](docs/DEVELOPMENT.md) · [the story and its rules](docs/DESIGN.md) · [where the sounds come from](public/audio/s/SOURCES.md) ·
+[licences](public/licenses.txt)
 
-More: [development notes](docs/DEVELOPMENT.md) · [art brief and prompts](design/)
+Voices by ElevenLabs. Music made with ACE-Step on a laptop that also needed a lie-down. Squelches, bonks and one real strike from kind strangers on
+Freesound (CC0).
 
-*Santa is fine. He does this every year. Please chew your food.*
+*No eggs were swallowed in the making of this film. One was hatched. She calls the input method Mama.*

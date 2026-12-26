@@ -1,0 +1,339 @@
+{
+  "E": {
+    "voice": "Devon",
+    "stability": 0.45,
+    "seed": 11,
+    "pitch": 1.03,
+    "keep": 1.05
+  },
+  "I": {
+    "voice": "AnnaC",
+    "stability": 0.55,
+    "seed": 11
+  },
+  "S": {
+    "voice": "Evan",
+    "stability": 0.5,
+    "seed": 11,
+    "pitch": 0.92,
+    "keep": 0.97
+  },
+  "H": {
+    "voice": "Hardy",
+    "stability": 0.45,
+    "seed": 11,
+    "keep": 1.05,
+    "pitch": 1.0
+  },
+  "D": {
+    "voice": "Roy",
+    "stability": 0.5,
+    "seed": 11,
+    "pitch": 0.94,
+    "keep": 0.99
+  },
+  "G": {
+    "voice": "Chihiro",
+    "stability": 0.45,
+    "seed": 11,
+    "pitch": 0.9,
+    "keep": 1.02
+  },
+  "C": {
+    "voice": "YaoYuan",
+    "stability": 0.45,
+    "seed": 11,
+    "pitch": 1.06,
+    "keep": 1.0
+  },
+  "N": {
+    "voice": "Tiffy",
+    "stability": 0.5,
+    "seed": 11,
+    "pitch": 1.16,
+    "keep": 1.02
+  },
+  "K": {
+    "voice": "Ling",
+    "stability": 0.5,
+    "seed": 11,
+    "pitch": 0.97,
+    "keep": 1.0
+  },
+  "T": {
+    "voice": "Chen23",
+    "stability": 0.45,
+    "seed": 11,
+    "pitch": 0.74,
+    "keep": 0.85
+  },
+  "B": {
+    "voice": "AnnaC",
+    "stability": 0.5,
+    "seed": 11,
+    "pitch": 1.36,
+    "keep": 1.05
+  },
+  "lines": {
+    "m10": {
+      "say": "夜蛋快樂！",
+      "seed": 22
+    },
+    "m4": {
+      "say": "媽媽！媽媽！",
+      "tags": "[happy][excited]",
+      "seed": 22,
+      "from": 0,
+      "to": 0.71
+    },
+    "b10": {
+      "tags": "[relieved]",
+      "seed": 22
+    },
+    "g2": {
+      "say": "平安夜。這次您打對了喔。",
+      "seed": 33
+    },
+    "a1": {
+      "seed": 33
+    },
+    "a2": {
+      "seed": 22
+    },
+    "a3": {
+      "seed": 11
+    },
+    "a4": {
+      "seed": 22
+    },
+    "a5": {
+      "seed": 11
+    },
+    "a6": {
+      "seed": 11
+    },
+    "a7": {
+      "seed": 22
+    },
+    "a8": {
+      "seed": 11
+    },
+    "a9": {
+      "seed": 22
+    },
+    "a10": {
+      "seed": 11
+    },
+    "a11": {
+      "seed": 11
+    },
+    "b1": {
+      "seed": 11
+    },
+    "b2": {
+      "seed": 22
+    },
+    "b3": {
+      "seed": 11
+    },
+    "b4": {
+      "seed": 22
+    },
+    "b5": {
+      "seed": 22
+    },
+    "b6": {
+      "seed": 11
+    },
+    "b7": {
+      "seed": 22
+    },
+    "b8": {
+      "seed": 33
+    },
+    "b9": {
+      "seed": 11
+    },
+    "b11": {
+      "seed": 11
+    },
+    "b12": {
+      "seed": 11
+    },
+    "d1": {
+      "seed": 22
+    },
+    "d2": {
+      "seed": 22
+    },
+    "d3": {
+      "seed": 11
+    },
+    "d4": {
+      "seed": 22
+    },
+    "d5": {
+      "seed": 11
+    },
+    "d6": {
+      "seed": 11
+    },
+    "d7": {
+      "seed": 22
+    },
+    "d8": {
+      "seed": 22
+    },
+    "d9": {
+      "seed": 22
+    },
+    "d10": {
+      "seed": 11
+    },
+    "d11": {
+      "seed": 11
+    },
+    "d12": {
+      "seed": 22
+    },
+    "d13": {
+      "seed": 11
+    },
+    "f1": {
+      "seed": 22
+    },
+    "f2": {
+      "seed": 22,
+      "fx": "afftdn=nr=14:nf=-38"
+    },
+    "f3": {
+      "seed": 22
+    },
+    "f4": {
+      "seed": 22
+    },
+    "f5": {
+      "seed": 11
+    },
+    "f6": {
+      "seed": 11
+    },
+    "f7": {
+      "seed": 22
+    },
+    "f8": {
+      "seed": 11
+    },
+    "f9": {
+      "seed": 22
+    },
+    "f10": {
+      "seed": 22
+    },
+    "f11": {
+      "seed": 11
+    },
+    "g1": {
+      "seed": 22
+    },
+    "g3": {
+      "seed": 22
+    },
+    "g4": {
+      "seed": 11
+    },
+    "g5": {
+      "seed": 22
+    },
+    "g6": {
+      "seed": 22
+    },
+    "g7": {
+      "seed": 11
+    },
+    "j1": {
+      "seed": 11
+    },
+    "j2": {
+      "seed": 22
+    },
+    "j3": {
+      "seed": 11
+    },
+    "j4": {
+      "seed": 22
+    },
+    "j5": {
+      "seed": 11
+    },
+    "j6": {
+      "seed": 22
+    },
+    "j7": {
+      "seed": 11
+    },
+    "j8": {
+      "seed": 11
+    },
+    "j9": {
+      "seed": 22
+    },
+    "j10": {
+      "seed": 22
+    },
+    "j11": {
+      "seed": 11
+    },
+    "k1": {
+      "seed": 22
+    },
+    "k2": {
+      "seed": 11
+    },
+    "k3": {
+      "seed": 11
+    },
+    "k4": {
+      "seed": 22
+    },
+    "k5": {
+      "seed": 11
+    },
+    "k6": {
+      "seed": 22
+    },
+    "k7": {
+      "seed": 22
+    },
+    "m1": {
+      "seed": 33
+    },
+    "m2": {
+      "seed": 11
+    },
+    "m3": {
+      "seed": 11
+    },
+    "m5": {
+      "seed": 11
+    },
+    "m6": {
+      "seed": 22
+    },
+    "m7": {
+      "seed": 22
+    },
+    "m8": {
+      "seed": 11
+    },
+    "m9": {
+      "seed": 22
+    },
+    "n1": {
+      "seed": 44
+    },
+    "n2": {
+      "seed": 22
+    }
+  }
+}
